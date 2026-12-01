@@ -1,36 +1,26 @@
 package com.susan.escuela.dto.Alumno;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 
 @Schema(description = "Datos del curso")
 public record AlumnoRequest(
 
-        @Schema(description = "Nombre del alumno", example = "Juan")
-        @Size(max = 50, message = "El nombre debe de tener entre 5 y 50 caracteres")
-        @NotNull(message = "El Nombre del alumno es requerido")
+        @Schema(description = "Nombre del alumno", example = "Máximo")
+        @NotBlank(message = "El nombre es requerido")
+        @Size(min = 1, max = 50, message = "El nombre debe tener entre 1 y 50 caracteres")
         String nombre,
 
-        @Schema(description = "Apellido Paterno del alumno", example = "Gomez")
-        @Size(max = 50, message = "El Apellido Paterno debe de tener entre 5 y 50 caracteres")
-        @NotNull(message = "El Curso es requerido")
+        @Schema(description = "Apellido paterno del alumno", example = "Décimo")
+        @NotBlank(message = "El apellido paterno es requerido")
+        @Size(min = 1, max = 50, message = "El apellido paterno debe tener entre 1 y 50 caracteres")
         String apellidoPaterno,
 
-        @Schema(description = "Apellido Paterno del alumno", example = "Gomez")
-        @Size(max = 200, message = "El Apellido Paterno debe de tener entre 5 y 50 caracteres")
-        @NotNull(message = "El Curso es requerido")
-        String apellidoMaterno,
-
-        @Schema(description = "email del alumno", example = "Gomez@hotmail.com")
-        @Size(max = 100, message = "El Apellido Paterno debe de tener entre 10 y 50 caracteres")
-        @NotNull(message = "El Email es requerido")
-        String email,
-
-        @Schema(description = "Matricula del alumno", example = "1234567899")
-        @Size(max = 10, message = "La Matricula debe de tener 10 caracteres")
-        @NotNull(message = "La matricula es requerida")
-        String matricula
+        @Schema(description = "Apellido materno del alumno", example = "Meridio")
+        @NotBlank(message = "El apellido materno es requerido")
+        @Size(min = 1, max = 50, message = "El apellido materno debe tener entre 1 y 50 caracteres")
+        String apellidoMaterno
 
 ) {}

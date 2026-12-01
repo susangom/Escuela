@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 @Schema
 public record DatosCalificacion(
         @Schema(description = "Nombre del curso", example = "Matematicas discretas")
-        String nombreCurso,
+        String curso,
 
         @Schema(description = "Periodo del curso", example = "2026-02")
         String periodo,

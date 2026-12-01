@@ -6,9 +6,13 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 @Table(name = "ALUMNOS")
@@ -21,14 +25,14 @@ public class Alumno {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_ALUMNO")
-    private Long idAlumno;
+    private Long id;
 
     @Builder.Default
     @OneToMany(mappedBy = "alumno")
     private List<Inscripcion> inscripciones = new ArrayList<>();
 
     @Column(name = "NOMBRE", nullable = false, length = 50)
-    private String nombreAlumno;
+    private String nombre;
 
     @Column(name = "APELLIDO_PATERNO", nullable = false, length = 50)
     private String apellidoPaterno;
@@ -46,57 +50,86 @@ public class Alumno {
     @Column(name = "FECHA_INGRESO", nullable = false)
     private LocalDate fechaIngreso=LocalDate.now();
 
-public static Alumno crearAlumno(
-        String nombreAlumno, String apellidoPaterno,
-        String apellidoMaterno, String email,
-        String matricula, LocalDate fechaIngreso) {
+    public String obtenerNombreCompleto() {
+        return String.join(
+                this.getNombre(),
+                this.getApellidoPaterno(),
+                this.getApellidoMaterno());
+    }
+    public BigDecimal calcularPromedio(){
 
-    validarAlumno(nombreAlumno, apellidoPaterno, apellidoMaterno, email, matricula);
+        List<BigDecimal> calificaciones = inscripciones.stream()
+                .map(Inscripcion::getCalificacion)
+                .filter(Objects::nonNull)
+                .map(Calificacion::getCalificacion)
+                .filter(Objects::nonNull).toList();
 
-    return Alumno.builder()
-            .nombreAlumno(nombreAlumno)
-            .apellidoPaterno(apellidoPaterno)
-            .apellidoMaterno(apellidoMaterno)
-            .email(email)
-            .matricula(matricula)
-            .fechaIngreso(LocalDate.now())
-            .build();
+        if(calificaciones.isEmpty())
+            return BigDecimal.ZERO;
+
+        BigDecimal suma = calificaciones.stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return suma.divide(BigDecimal.valueOf(calificaciones.size()),
+                2,
+                RoundingMode.HALF_UP);
+    }
+    
+    public static void validarDatos(
+            String nombre, String apellidoPaterno
+    ,       String apellidoMaterno) {
+
+        StringCustomUtils.validarTamanio(nombre, 1, 50, "El nombre debe tener entre 1 y 50");
+        
+        StringCustomUtils.validarTamanio(apellidoPaterno, 1,50, "El apellido debe tener entre 1 y 50 caracteres");
+        
+        StringCustomUtils.validarTamanio(apellidoMaterno, 1, 50, "El apellido debe tener entre 1 y 50 caracteres");
+        
+    }
+    public void asignarDatosAcademicos(String email, String matricula){
+
+        StringCustomUtils.validarTamanio(email,1 , 100,
+                "El email es requerido y debe tener entre 1 y 100 caracteres");
+
+        StringCustomUtils.validarTamanio(email,10 , 10,
+                "La matricula es requerido y debe tener exactamente 10 caracteres");
+        
+        this.email = email.toLowerCase().trim();
+        this.matricula = matricula.trim();
+    }
+    
+    public boolean cambioEnDatos(String nombre, String apellidoPaterno, String apellidoMaterno){
+    
+        validarDatos(nombre,apellidoPaterno,apellidoMaterno);
+        
+        asignarDatosAcademicos(email, matricula);
+        return !this.nombre.equals(nombre) ||
+               !this.apellidoPaterno.equals(apellidoPaterno) ||
+               !this.apellidoMaterno.equals(apellidoMaterno); 
+    
+    }
+    
+    public static  Alumno crear(String nombre, String apellidoPaterno, String apellidoMaterno){
+        
+        validarDatos(nombre, apellidoPaterno,apellidoMaterno);
+        
+        return Alumno.builder()
+                .nombre(nombre.trim())
+                .apellidoPaterno(apellidoPaterno.trim())
+                .apellidoMaterno(apellidoMaterno.trim())
+                .build();
     }
 
-    public static void validarAlumno(
-            String nombreAlumno, String apellidoPaterno
-    ,       String apellidoMaterno, String email, String matricula) {
+    public void actualizar(String nombre, String apellidoPaterno, String apellidoMaterno,
+                              String email, String matricula) {
 
-        StringCustomUtils.validarNoVacio(nombreAlumno, "El nombreAlumno es requerido");
-        StringCustomUtils.validarTamanio(nombreAlumno, 3, 50, "El nombreAlumno debe tener entre 3 y 50");
+        validarDatos(nombre, apellidoPaterno, apellidoMaterno);
 
-        StringCustomUtils.validarNoVacio(apellidoPaterno, "El apellido es requerido");
-        StringCustomUtils.validarTamanio(apellidoPaterno, 3,50, "El apellido debe tener entre 3 y 50 caracteres");
+        asignarDatosAcademicos(email, matricula);
 
-        StringCustomUtils.validarNoVacio(apellidoMaterno, "El apellido es requerido");
-        StringCustomUtils.validarTamanio(apellidoMaterno, 3, 50, "El apellido debe tener entre 3 y 50 caracteres");
-
-        StringCustomUtils.validarNoVacio(email, "El email es requerido");
-        StringCustomUtils.validarTamanio(email, 10, 50, "El email debe tener entre 10 y 50 caracteres");
-
-        StringCustomUtils.validarNoVacio(matricula, "El matricula es requerido");
-        StringCustomUtils.validarTamanio(matricula, 10, 10, "El matricula debe tener 10 caracteres");
-
+        this.nombre = nombre.trim();
+        this.apellidoPaterno = apellidoPaterno.trim();
+        this.apellidoMaterno = apellidoMaterno.trim();
 
     }
-
-    public void actualizarAlumno(
-            String nombreAlumno, String apellidoPaterno,
-            String apellidoMaterno, String email, String matricula){
-
-    validarAlumno(nombreAlumno, apellidoPaterno, apellidoMaterno, email, matricula);
-
-    this.nombreAlumno = nombreAlumno;
-    this.apellidoPaterno = apellidoPaterno;
-    this.apellidoMaterno = apellidoMaterno;
-    this.email = email;
-    this.matricula = matricula;
-
-    }
-
 }
