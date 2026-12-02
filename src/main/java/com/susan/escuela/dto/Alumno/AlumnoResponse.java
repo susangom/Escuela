@@ -4,6 +4,7 @@ import com.susan.escuela.dto.Calificacion.CalificacionResponse;
 import com.susan.escuela.dto.Datos.DatosCalificacion;
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -11,26 +12,23 @@ import java.util.List;
 public record AlumnoResponse(
 
         @Schema(description = "ID del alumno", example = "1")
-        Long idAlumno,
+        Long id,
 
-        @Schema(description = "Nombre del alumno", example = "Susana")
+        @Schema(description = "Nombre completo del alumno", example = "Máximo Décimo Meridio")
         String nombre,
 
-        @Schema(description = "Apellido paterno del alumno", example = "Gomez")
-        String apellidoPaterno,
-
-        @Schema(description = "Apellido materno del alumno", example = "Delgado")
-        String apellidoMaterno,
-
-        @Schema(description = "Email del alumno", example = "susi@hotmail.com")
+        @Schema(description = "Email del alumno", example = "test@test.com")
         String email,
 
-        @Schema(description = "Matricula del alumno", example = "3456778998")
+        @Schema(description = "Mátricula del alumno", example = "1234567890")
         String matricula,
 
-        @Schema(description = "Fecha Ingreso del alumno", example = "28/11/2026")
-        LocalDate fechaIngreso,
+        @Schema(description = "Fecha de ingreso del alumno", example = "12/09/2026")
+        String fechaIngreso,
 
-        @Schema(description = "Datos calificacion")
-        List<DatosCalificacion> datosCalificacion
+        @Schema(description = "Datos de las calificaciones del alumno")
+        List<DatosCalificacion> calificaciones,
+
+        @Schema(description = "Promedio del alumno", example = "9.9")
+        BigDecimal promedio
 ) {}
