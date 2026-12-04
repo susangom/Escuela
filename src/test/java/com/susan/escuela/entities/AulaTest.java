@@ -6,13 +6,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AulaTest {
     @Test void crear_datosValidos_retornaAula() {
-        // Arrange / Act
+        // Arrange
+        // Act
         Aula aula = Aula.crearAula("Aula 101", 30);
         // Assert
         assertAll(() -> assertEquals("Aula 101", aula.getNombre()), () -> assertEquals(30, aula.getCapacidad()));
     }
     @Test void crear_capacidadNoPositiva_lanzaDatoInvalidoException() {
-        // Arrange / Act / Assert
+        // Arrange
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> Aula.crearAula("Aula 101", 0));
     }
     @Test void actualizar_datosValidos_actualizaCampos() {
@@ -26,7 +29,8 @@ class AulaTest {
     @Test void actualizar_nombreVacio_lanzaDatoInvalidoException() {
         // Arrange
         Aula aula = Aula.crearAula("Aula 101", 30);
-        // Act / Assert
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> aula.actualizarAula(" ", 30));
     }
 }

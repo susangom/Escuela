@@ -13,10 +13,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 
 @RequiredArgsConstructor
+@Validated
 @ApiResponse(responseCode = "400", description = "Datos o parámetros inválidos",
         content = @Content(mediaType = "application/problem+json",
                 schema = @Schema(implementation = ProblemaDoc.class)))

@@ -7,13 +7,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HorarioTest {
     @Test void crear_horaInicioMenorQueHoraFin_retornaHorario() {
-        // Arrange / Act
+        // Arrange
+        // Act
         Horario horario = Horario.crear(DiaSemana.LUNES, "08:00", "10:00");
         // Assert
         assertEquals("Lunes 08:00 - 10:00", horario.descripcionHorario());
     }
     @Test void crear_horaInicioMayorOIgualQueHoraFin_lanzaDatoInvalidoException() {
-        // Arrange / Act / Assert
+        // Arrange
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> Horario.crear(DiaSemana.LUNES, "10:00", "08:00"));
     }
     @Test void actualizar_rangoValido_actualizaHorario() {
@@ -27,7 +30,8 @@ class HorarioTest {
     @Test void actualizar_horaInicioMayorAHoraFin_lanzaDatoInvalidoException() {
         // Arrange
         Horario horario = Horario.builder().build();
-        // Act / Assert
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> horario.actualizar(null, DiaSemana.LUNES, "10:00", "08:00"));
     }
 }

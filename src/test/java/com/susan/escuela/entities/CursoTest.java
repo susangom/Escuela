@@ -6,13 +6,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CursoTest {
     @Test void crear_datosValidos_retornaCurso() {
-        // Arrange / Act
+        // Arrange
+        // Act
         Curso curso = Curso.crear("Matemáticas", "Fundamentos del curso", 6);
         // Assert
         assertAll(() -> assertEquals("Matemáticas", curso.getNombre()), () -> assertEquals(6, curso.getCreditos()));
     }
     @Test void crear_creditosNoPositivos_lanzaDatoInvalidoException() {
-        // Arrange / Act / Assert
+        // Arrange
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> Curso.crear("Matemáticas", "Fundamentos del curso", 0));
     }
     @Test void actualizar_datosValidos_actualizaCampos() {
@@ -26,7 +29,8 @@ class CursoTest {
     @Test void actualizar_nombreVacio_lanzaDatoInvalidoException() {
         // Arrange
         Curso curso = Curso.crear("Matemáticas", "Fundamentos del curso", 6);
-        // Act / Assert
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> curso.actualizar(" ", "Fundamentos del curso", 6));
     }
 }

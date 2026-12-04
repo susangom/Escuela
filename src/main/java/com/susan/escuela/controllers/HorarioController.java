@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/horario")
+@RequestMapping("/api/horarios")
 @Tag(name = "API Horario", description = "Metodos para gestion de horario")
 
 public class HorarioController extends CrudController<HorarioRequest, HorarioResponse, HorarioService> {

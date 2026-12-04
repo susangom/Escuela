@@ -82,15 +82,20 @@ public class Alumno {
         
     }
     public void asignarDatosAcademicos(String email, String matricula){
-
-        StringCustomUtils.validarTamanio(email,1 , 100,
+        StringCustomUtils.validarNoVacio(email,
                 "El email es requerido y debe tener entre 1 y 100 caracteres");
-
-        StringCustomUtils.validarTamanio(email,10 , 10,
+        StringCustomUtils.validarNoVacio(matricula,
                 "La matricula es requerido y debe tener exactamente 10 caracteres");
-        
-        this.email = email.toLowerCase().trim();
-        this.matricula = matricula.trim();
+
+        String emailNormalizado = email.trim().toLowerCase();
+        String matriculaNormalizada = matricula.trim();
+        StringCustomUtils.validarTamanio(emailNormalizado, 1, 100,
+                "El email es requerido y debe tener entre 1 y 100 caracteres");
+        StringCustomUtils.validarTamanio(matriculaNormalizada, 10, 10,
+                "La matricula es requerido y debe tener exactamente 10 caracteres");
+
+        this.email = emailNormalizado;
+        this.matricula = matriculaNormalizada;
     }
     
     public boolean cambioEnDatos(String nombre, String apellidoPaterno, String apellidoMaterno){
@@ -98,9 +103,9 @@ public class Alumno {
         validarDatos(nombre,apellidoPaterno,apellidoMaterno);
         
         asignarDatosAcademicos(email, matricula);
-        return !this.nombre.equals(nombre) ||
-               !this.apellidoPaterno.equals(apellidoPaterno) ||
-               !this.apellidoMaterno.equals(apellidoMaterno); 
+        return !this.nombre.equals(nombre.trim()) ||
+               !this.apellidoPaterno.equals(apellidoPaterno.trim()) ||
+               !this.apellidoMaterno.equals(apellidoMaterno.trim());
     
     }
     

@@ -12,6 +12,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.util.List;
+import jakarta.validation.ConstraintViolationException;
 
 @RestControllerAdvice
 @Slf4j
@@ -85,6 +86,16 @@ public class GlobalExceptionHandle extends ResponseEntityExceptionHandler {
                 HttpStatus.BAD_REQUEST, "Uno o más parámetros no son válidos.");
         pd.setProperty("errores", errores);
         return handleExceptionInternal(e, pd, headers, status, request);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ProblemDetail handleConstraintViolation(ConstraintViolationException e) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, "Uno o mÃ¡s parÃ¡metros no son vÃ¡lidos.");
+        pd.setProperty("errores", e.getConstraintViolations().stream()
+                .map(violation -> violation.getMessage())
+                .toList());
+        return pd;
     }
 
     // ---------- Red de seguridad ----------

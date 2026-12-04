@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/maestro")
+@RequestMapping("/api/maestros")
 @Tag(name = "API Maestro", description = "Metodos para gestion de maestros")
 public class MaestroContrloller extends CrudController<MaestroRequest, MaestroResponse, MaestroService> {
 

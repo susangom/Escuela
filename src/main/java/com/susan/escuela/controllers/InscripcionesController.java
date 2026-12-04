@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/inscripcion")
+@RequestMapping("/api/inscripciones")
 @Tag(name = "API Inscripcion", description = "Metodos para gestion de inscripcion")
 
 public class InscripcionesController extends CrudController<InscripcionRequest, InscripcionResponse, InscripcionService> {
