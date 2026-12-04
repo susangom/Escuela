@@ -7,7 +7,6 @@ import com.susan.escuela.entities.Alumno;
 import com.susan.escuela.utils.StringCustomUtils;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -45,7 +44,7 @@ public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse,
                     entidad.getMatricula(),
                     StringCustomUtils.localDateAString(entidad.getFechaIngreso()),
                     entidadADatosCalificacion(entidad),
-                    BigDecimal.ZERO
+                    entidad.calcularPromedio()
                 );
     }
 
