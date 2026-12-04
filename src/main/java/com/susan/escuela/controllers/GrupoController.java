@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/grupo")
+@RequestMapping("/api/grupos")
 @Tag(name = "API Grupo", description = "Metodos para gestion de grupo")
 
 public class GrupoController extends CrudController<GrupoRequest, GrupoResponse, GrupoService> {

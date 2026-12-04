@@ -7,6 +7,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import com.susan.escuela.exceptions.DatoInvalidoException;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+
 @Entity
 @Table(name = "HORARIOS")
 @NoArgsConstructor
@@ -34,16 +38,29 @@ import lombok.NoArgsConstructor;
         @Column(name = "HORA_FIN", length = 5, nullable = false)
         private String horaFin;
 
-        private static void validarDatos(String nombre, String apellidoPaterno) {
-
+        private static void validarDatos(DiaSemana dia, String horaInicio, String horaFin) {
+            if (dia == null || horaInicio == null || horaFin == null) {
+                throw new DatoInvalidoException("El día y las horas son requeridos");
+            }
+            try {
+                LocalTime inicio = LocalTime.parse(horaInicio);
+                LocalTime fin = LocalTime.parse(horaFin);
+                if (!fin.isAfter(inicio)) {
+                    throw new DatoInvalidoException("La hora de fin debe ser posterior a la hora de inicio");
+                }
+            } catch (DateTimeParseException ex) {
+                throw new DatoInvalidoException("Las horas deben tener formato HH:mm");
+            }
         }
 
         public void asignarDatosGrupo(Grupo grupo){
-
+            if (grupo == null) {
+                throw new DatoInvalidoException("El grupo es requerido");
+            }
             this.grupo= grupo;
         }
         public static Horario crear(DiaSemana dia, String horaInicio, String horaFin) {
-
+        validarDatos(dia, horaInicio, horaFin);
         return Horario.builder()
                 .diaSemana(dia)
                 .horaInicio(horaInicio)
@@ -52,8 +69,10 @@ import lombok.NoArgsConstructor;
     }
 
         public void actualizar(Grupo grupo, DiaSemana dia, String horaInicio, String horaFin) {
-
-
+            validarDatos(dia, horaInicio, horaFin);
+            if (grupo == null) {
+                throw new DatoInvalidoException("El grupo es requerido");
+            }
             this.grupo = grupo;
             this.diaSemana = dia;
             this.horaInicio = horaInicio;

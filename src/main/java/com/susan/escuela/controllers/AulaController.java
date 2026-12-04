@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/aula")
+@RequestMapping("/api/aulas")
 @Tag(name = "API Aula", description = "Metodos para gestion de aula")
 public class AulaController extends CrudController<AulaRequest, AulaResponse, AulaService> {
 

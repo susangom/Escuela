@@ -1,6 +1,8 @@
 package com.susan.escuela.entities;
 
 import jakarta.persistence.*;
+import com.susan.escuela.exceptions.DatoInvalidoException;
+import com.susan.escuela.utils.StringCustomUtils;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -44,23 +46,38 @@ public class Grupo {
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Horario> horarios = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Inscripcion> inscripciones = new ArrayList<>();
 
 
     public void actualizar(Curso curso, Maestro maestro, Aula aula, String periodo) {
-
-        this.curso= curso;
-        this.maestro=maestro;
-        this.aula= aula;
-        this.periodo=periodo;
+        validarDatos(curso, maestro, aula, periodo);
+        this.curso = curso;
+        this.maestro = maestro;
+        this.aula = aula;
+        this.periodo = periodo.trim();
     }
 
     public static Grupo crear(String periodo, Curso matemáticasI, Maestro maestro, Aula aula) {
 
+        validarDatos(matemáticasI, maestro, aula, periodo);
         return Grupo.builder()
-                .periodo(periodo)
+                .curso(matemáticasI)
+                .maestro(maestro)
+                .aula(aula)
+                .periodo(periodo.trim())
                 .build();
+    }
+
+    private static void validarDatos(Curso curso, Maestro maestro, Aula aula, String periodo) {
+        StringCustomUtils.validarNoVacioGenerico(curso, "El curso es requerido");
+        StringCustomUtils.validarNoVacioGenerico(maestro, "El maestro es requerido");
+        StringCustomUtils.validarNoVacioGenerico(aula, "El aula es requerida");
+        StringCustomUtils.validarNoVacio(periodo, "El periodo es requerido");
+        if (!periodo.trim().matches("^\\d{4}-(0[1-9]|1[0-2])$")) {
+            throw new DatoInvalidoException("El periodo debe tener el formato yyyy-MM, por ejemplo 2026-01");
+        }
     }
 
     public void asignarCurso(Curso curso){

@@ -6,7 +6,6 @@ import com.susan.escuela.dto.Horario.HorarioResponse;
 import com.susan.escuela.entities.Grupo;
 import com.susan.escuela.entities.Horario;
 import com.susan.escuela.exceptions.ConflictoException;
-import com.susan.escuela.exceptions.DatoInvalidoException;
 import com.susan.escuela.mappers.HorarioMapper;
 import com.susan.escuela.repositories.GrupoRepository;
 import com.susan.escuela.repositories.HorarioRepository;
@@ -16,7 +15,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -57,7 +55,6 @@ public class HorarioServiceImpl implements HorarioService {
 
         Horario horario = horarioMapper.requestAEntidad(request, grupo);
 
-        validarHoras(horario);
         validarTraslapesRegistro(horario);
 
         Horario horarioGuardado = horarioRepository.saveAndFlush(horario);
@@ -85,7 +82,6 @@ public class HorarioServiceImpl implements HorarioService {
                 datosHorario.getHoraFin()
         );
 
-        validarHoras(horario);
         validarTraslapesActualizacion(horario, id);
 
         Horario horarioActualizado = horarioRepository.saveAndFlush(horario);
@@ -104,17 +100,6 @@ public class HorarioServiceImpl implements HorarioService {
         horarioRepository.delete(horario);
 
         log.info("Horario eliminado con ID: {}", id);
-    }
-
-    private void validarHoras(Horario horario) {
-
-        LocalTime horaInicio = LocalTime.parse(horario.getHoraInicio());
-        LocalTime horaFin = LocalTime.parse(horario.getHoraFin());
-
-        if (!horaFin.isAfter(horaInicio)) {
-            throw new DatoInvalidoException(
-                    "La hora de fin debe ser posterior a la hora de inicio");
-        }
     }
 
     private void validarTraslapesRegistro(Horario horario) {

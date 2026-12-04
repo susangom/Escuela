@@ -14,7 +14,9 @@ class InscripcionTest {
         assertEquals(java.time.LocalDate.now(), inscripcion.getFechaInscripcion());
     }
     @Test void crear_alumnoNulo_lanzaDatoInvalidoException() {
-        // Arrange / Act / Assert
+        // Arrange
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> Inscripcion.crear(null, Grupo.builder().build()));
     }
     @Test void actualizar_datosValidos_actualizaRelaciones() {
@@ -28,7 +30,8 @@ class InscripcionTest {
     @Test void actualizar_grupoNulo_lanzaDatoInvalidoException() {
         // Arrange
         Inscripcion i = Inscripcion.builder().build();
-        // Act / Assert
+        // Act
+        // Assert
         assertThrows(DatoInvalidoException.class, () -> i.actualizar(Alumno.builder().build(), null));
     }
 }

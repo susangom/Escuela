@@ -8,6 +8,9 @@ class EscuelaApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Arrange
+		// Act
+		// Assert
 	}
 
 }
