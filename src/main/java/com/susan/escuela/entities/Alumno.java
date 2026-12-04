@@ -50,12 +50,7 @@ public class Alumno {
     @Column(name = "FECHA_INGRESO", nullable = false)
     private LocalDate fechaIngreso=LocalDate.now();
 
-    public String obtenerNombreCompleto() {
-        return String.join(
-                this.getNombre(),
-                this.getApellidoPaterno(),
-                this.getApellidoMaterno());
-    }
+
     public BigDecimal calcularPromedio(){
 
         List<BigDecimal> calificaciones = inscripciones.stream()
@@ -131,5 +126,12 @@ public class Alumno {
         this.apellidoPaterno = apellidoPaterno.trim();
         this.apellidoMaterno = apellidoMaterno.trim();
 
+    }
+
+    public String obtenerNombreCompleto() {
+        return String.join(
+                this.getNombre(),
+                this.getApellidoPaterno(),
+                this.getApellidoMaterno());
     }
 }

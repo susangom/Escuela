@@ -19,6 +19,6 @@ public record CalificacionResponse(
         BigDecimal calificacion,
 
         @Schema(description = "Fecha registro", example = "10/10/10")
-        LocalDate fechaRegistro
+        String fechaRegistro
 ) {
 }

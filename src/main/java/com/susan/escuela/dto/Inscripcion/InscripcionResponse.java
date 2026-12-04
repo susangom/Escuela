@@ -21,7 +21,7 @@ public record InscripcionResponse(
         BigDecimal calificacion,
 
         @Schema(description = "Fecha de inscripcion", example = "11/02/2026")
-        LocalDate fechaInscripcion
+        String fechaInscripcion
 ) {
 
 }

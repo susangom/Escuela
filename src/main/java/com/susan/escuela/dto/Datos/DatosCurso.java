@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema
 public record DatosCurso(
         @Schema(description = "Nombre del curso", example = "Matematicas I")
-        String nombre,
+        String curso,
 
         @Schema(description = "Descripción del curso", example = "Curso de cálculo integral")
         String descripcion,

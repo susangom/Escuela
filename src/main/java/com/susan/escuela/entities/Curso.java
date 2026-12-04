@@ -27,7 +27,7 @@ public class Curso {
     private List<Grupo> grupos;
 
     @Column(name = "NOMBRE", nullable = false, length = 100, unique = true)
-    private String nombreCurso;
+    private String nombre;
 
     @Column(name = "DESCRIPCION", length = 200 )
     private String descripcion;
@@ -35,38 +35,38 @@ public class Curso {
     @Column(name = "CREDITOS", nullable = false)
     private Integer creditos;
 
-    public static Curso crearCurso(
-            String nombreCurso, String descripcion, Integer creditos) {
+    public static Curso crear(
+            String nombre, String descripcion, Integer creditos) {
 
-        validarCurso(nombreCurso, descripcion, creditos);
+        validarDatos(nombre, descripcion, creditos);
 
     return Curso.builder()
-            .nombreCurso(nombreCurso)
+            .nombre(nombre)
             .descripcion(descripcion)
             .creditos(creditos)
             .build();
     }
 
-    public static void validarCurso(
-            String nombreCurso, String descripcion, Integer creditos
+    public static void validarDatos(
+            String nombre, String descripcion, Integer creditos
     ){
-        StringCustomUtils.validarNoVacio(nombreCurso, "El nombre es requerido");
-        StringCustomUtils.validarTamanio(nombreCurso, 10,100,"El nombre debe tener entre 10 y 100 caracteres");
+        StringCustomUtils.validarNoVacio(nombre, "El nombre es requerido");
+        StringCustomUtils.validarTamanio(nombre, 1,100,"El nombre debe tener entre 10 y 100 caracteres");
 
         StringCustomUtils.validarNoVacio(descripcion, "El descripcion es requerido");
-        StringCustomUtils.validarTamanio(descripcion, 30, 200, "El descripcion debe tener minimo 30 caracteres");
+        StringCustomUtils.validarTamanio(descripcion, 1, 200, "El descripcion debe tener minimo 30 caracteres");
 
         ValoresNumericosUtils.validarNumeroRequerido(creditos, "Los creditos son requeridos");
         ValoresNumericosUtils.validarEnteroPositivo(creditos, "Creditos debe ser positivo");
 
     }
 
-    public void actualizarCurso(
-            String nombreCurso, String descripcion, Integer creditos
+    public void actualizar(
+            String nombre, String descripcion, Integer creditos
     ) {
-        validarCurso(nombreCurso, descripcion, creditos);
+        validarDatos(nombre, descripcion, creditos);
 
-        this.nombreCurso = nombreCurso;
+        this.nombre = nombre;
         this.descripcion = descripcion;
         this.creditos = creditos;
 

@@ -1,4 +1,4 @@
-package com.susan.escuela.services;
+package com.susan.escuela.services.Alumno;
 
 import com.susan.escuela.dto.Alumno.AlumnoRequest;
 import com.susan.escuela.dto.Alumno.AlumnoResponse;
@@ -43,6 +43,7 @@ public class AlumnoServiceImpl implements AlumnoService {
     @Override
     @Transactional(readOnly = true)
     public AlumnoResponse obtenerPorId(Long id){
+
         return alumnoMapper.entidadAResponse(obtenerAlumno(id));
     }
 

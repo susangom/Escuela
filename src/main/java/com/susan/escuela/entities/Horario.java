@@ -1,14 +1,11 @@
 package com.susan.escuela.entities;
 
 import com.susan.escuela.enums.DiaSemana;
-import com.susan.escuela.utils.StringCustomUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "HORARIOS")
@@ -16,55 +13,63 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Getter @Builder
 
-public class Horario {
+    public class Horario {
 
-    @Id
-    @Column(name = "ID_HORARIO")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "ID_HORARIO")
+        private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ID_GRUPO")
-    private Grupo grupo;
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "ID_GRUPO", nullable = false)
+        private Grupo grupo;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "DIA", nullable = false, length = 15)
-    private DiaSemana diaSemana;
+        @Enumerated(EnumType.STRING)
+        @Column(name = "DIA", nullable = false)
+        private DiaSemana diaSemana;
 
-    @Column(name = "HORA_INICIO", nullable = false, length = 15)
-    private String horaInicio;
+        @Column(name = "HORA_INICIO", length = 5, nullable = false)
+        private String horaInicio;
 
-    @Column(name = "HORA_FIN", nullable = false, length = 5)
-    private String horaFin;
+        @Column(name = "HORA_FIN", length = 5, nullable = false)
+        private String horaFin;
 
-    public static Horario crearHorario(
-            DiaSemana diaSemana, String horaInicio, String horaFin
-    ){
-        validarHorario(diaSemana, horaInicio, horaFin);
+        private static void validarDatos(String nombre, String apellidoPaterno) {
+
+        }
+
+        public void asignarDatosGrupo(Grupo grupo){
+
+            this.grupo= grupo;
+        }
+        public static Horario crear(DiaSemana dia, String horaInicio, String horaFin) {
+
         return Horario.builder()
+                .diaSemana(dia)
                 .horaInicio(horaInicio)
-                .horaFin(horaFin).build();
+                .horaFin(horaFin)
+                .build();
     }
 
-    public static void validarHorario(
-            DiaSemana diaSemana, String horaInicio, String horaFin
-    ){
-        StringCustomUtils.validarNoVacioGenerico(diaSemana, "El Dia es requerido");
-        StringCustomUtils.validarNoVacio(horaInicio, "El hora inicio es requerido");
-        StringCustomUtils.validarNoVacio(horaFin, "El hora fin es requerido");
+        public void actualizar(Grupo grupo, DiaSemana dia, String horaInicio, String horaFin) {
+
+
+            this.grupo = grupo;
+            this.diaSemana = dia;
+            this.horaInicio = horaInicio;
+            this.horaFin = horaFin;
+        }
+
+        public String obtenerHorario() {
+            return String.join(" ",
+                    this.getDiaSemana().getDescripcion(),
+                    this.getHoraInicio(),
+                    this.getHoraFin());
+        }
+
+        public String descripcionHorario() {
+            return diaSemana.getDescripcion() + " " + horaInicio + " - " + horaFin;
+        }
     }
 
-    public void actualizarHorario(
-            Grupo grupo, DiaSemana diaSemana, String horaInicio, String horaFin
-    ){
 
-        validarHorario(diaSemana, horaInicio, horaFin);
-
-        this.grupo = grupo;
-        diaSemana.getDescripcion();
-        this.horaInicio = horaInicio;
-        this.horaFin = horaFin;
-
-    }
-
-}

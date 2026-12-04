@@ -1,37 +1,60 @@
+
 package com.susan.escuela.mappers;
 
-import com.susan.escuela.dto.Datos.DatosHorario;
+import com.susan.escuela.dto.Datos.DatosGrupo;
 import com.susan.escuela.dto.Horario.HorarioRequest;
 import com.susan.escuela.dto.Horario.HorarioResponse;
+import com.susan.escuela.entities.Grupo;
 import com.susan.escuela.entities.Horario;
-import com.susan.escuela.entities.Maestro;
 import com.susan.escuela.enums.DiaSemana;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
-
 @Component
-public class HorarioMapper {
+public class HorarioMapper implements CommonMapper<HorarioRequest, HorarioResponse, Horario> {
 
-    public Horario requestAEntidad(HorarioRequest request, DiaSemana diaSemana) {
-        return request == null
-                ? null
-                : Horario.crearHorario(
-                        diaSemana,
-                        request.horaInicio(),
-                        request.horaFin()
+    @Override
+    public Horario requestAEntidad(HorarioRequest request) {
+
+        return request == null ? null : Horario.crear(
+                DiaSemana.obtenerDiaSemanaPorDescripcion(request.dia()),
+                request.horaInicio(),
+                request.horaFin()
+        );
+    }
+
+    public Horario requestAEntidad(HorarioRequest request, Grupo grupo) {
+
+        if (request == null) {
+            return null;
+        }
+
+        Horario horario = requestAEntidad(request);
+
+        horario.asignarDatosGrupo(grupo);
+
+        return horario;
+    }
+
+    @Override
+    public HorarioResponse entidadAResponse(Horario horario) {
+
+        if (horario == null) {
+            return null;
+        }
+
+        Grupo grupo = horario.getGrupo();
+
+        DatosGrupo datosGrupo = new DatosGrupo(
+                grupo.getCurso().getNombre(),
+                grupo.getMaestro().obtenerNombreCompleto(),
+                grupo.getAula().getNombre(),
+                grupo.getPeriodo()
         );
 
-    }
-    public HorarioResponse entidadAResponse(Horario horario, DatosHorario datosHorarios, Maestro maestro) {
-        return horario == null
-                ? null
-                : new HorarioResponse(
-                        horario.getId(),
-                        LocalDate.now(),
-                        horario.getHoraInicio(),
-                        horario.getHoraFin(),
-                        datosHorarios
+        return new HorarioResponse(
+                horario.getId(),
+                datosGrupo,
+                horario.descripcionHorario()
         );
     }
 }

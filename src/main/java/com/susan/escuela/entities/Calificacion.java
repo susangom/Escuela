@@ -1,29 +1,40 @@
 package com.susan.escuela.entities;
 
 import com.susan.escuela.utils.StringCustomUtils;
-import com.susan.escuela.utils.ValoresNumericosUtils;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@Table(
+        name = "CALIFICACIONES",
+        uniqueConstraints = @UniqueConstraint(
+                name = "CALIFICACION_INSCRIPCION_UK",
+                columnNames = {"ID_INSCRIPCION"}
+        )
+)
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "CALIFICACIONES")
 @Getter
 @Builder
-
 public class Calificacion {
 
     @Id
-    @Column(name = "ID_CALIFICACION")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idCalificacion;
+    @Column(name = "ID_CALIFICACION")
+    private Long id;
 
-    //
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ID_INSCRIPCION", unique = true, nullable = false)
+    @JoinColumn(
+            name = "ID_INSCRIPCION",
+            unique = true,
+            nullable = false
+    )
     private Inscripcion inscripcion;
 
     @Column(name = "CALIFICACION", nullable = false)
@@ -33,36 +44,43 @@ public class Calificacion {
     @Column(name = "FECHA_REGISTRO", nullable = false)
     private LocalDate fechaRegistro = LocalDate.now();
 
-    public static Calificacion crearCalificacion(
-            Long idCalificacion, Inscripcion inscripcion, BigDecimal calificacion
-            ){
+
+    public static Calificacion crear(
+            Inscripcion inscripcion,
+            BigDecimal calificacion) {
+
+        validarDatos(inscripcion, calificacion);
 
         return Calificacion.builder()
-                .idCalificacion(idCalificacion)
                 .inscripcion(inscripcion)
                 .calificacion(calificacion)
                 .fechaRegistro(LocalDate.now())
                 .build();
     }
 
-    public static  void validarCalificacion(
-            Long idCalificacion, Inscripcion inscripcion, BigDecimal calificacion, LocalDate fechaRegistro){
 
-        validarCalificacion(idCalificacion, inscripcion, calificacion, fechaRegistro);
+    public static void validarDatos(
+            Inscripcion inscripcion,
+            BigDecimal calificacion) {
 
-        ValoresNumericosUtils.validarNumeroRequerido(idCalificacion, "La calificacion es requerida");
-        StringCustomUtils.validarNoVacioGenerico(inscripcion, "La inscripcion es requerida");
-        ValoresNumericosUtils.validarNumeroRequerido(calificacion, "La calificacion es requerida");
-        StringCustomUtils.validarNoVacioGenerico(fechaRegistro, "La fecha de registro es requerida");
+        StringCustomUtils.validarNoVacioGenerico(
+                inscripcion,
+                "La inscripción es requerida"
+        );
 
+        StringCustomUtils.validarNoVacioGenerico(
+                calificacion,
+                "La calificación es requerida"
+        );
     }
 
-    public void actualizarCalificacion(
-            Long idCalificacion, Inscripcion inscripcion, BigDecimal calificacion, LocalDate fechaRegistro){
 
-        validarCalificacion(idCalificacion, inscripcion, calificacion, fechaRegistro);
+    public void actualizar(
+            Inscripcion inscripcion,
+            BigDecimal calificacion) {
 
-        this.idCalificacion = idCalificacion;
+        validarDatos(inscripcion, calificacion);
+
         this.inscripcion = inscripcion;
         this.calificacion = calificacion;
     }

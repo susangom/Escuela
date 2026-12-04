@@ -5,13 +5,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema
 public record DatosGrupo(
         @Schema(description = "Nombre del curso", example = "Matematicas I")
-        String nombreCurso,
+        String curso,
 
         @Schema(description = "Nombre maestro completo", example = "Laura Martínez Martínez")
-        String nombreCompletoMaestro,
+        String maestro,
 
         @Schema(description = "Nombre aula", example = "Aula 101")
-        String nombreAula,
+        String aula,
 
         @Schema(description = "Periodo actual", example = "2025-01")
         String periodo
