@@ -1,5 +1,6 @@
 package com.susan.escuela.mappers;
 
+import com.susan.escuela.dto.Datos.DatosMaestro;
 import com.susan.escuela.dto.Maestro.MaestroRequest;
 import com.susan.escuela.dto.Maestro.MaestroResponse;
 import com.susan.escuela.dto.Datos.DatosCurso;
@@ -51,4 +52,18 @@ public class MaestroMapper implements CommonMapper<MaestroRequest, MaestroRespon
                 .map(cursoMapper::entidadADatosCurso)
                 .toList();
     }
+
+    public DatosMaestro entidadADatosMaestro(Maestro entidad) {
+        return entidad == null
+                ? null
+                : new DatosMaestro(
+                entidad.obtenerNombreCompleto(),
+                entidad.getEmail(),
+                entidad.getTelefono()
+        );
+    }
+
+
+
+
 }

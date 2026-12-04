@@ -1,11 +1,8 @@
 package com.susan.escuela.dto.Alumno;
 
-import com.susan.escuela.dto.Calificacion.CalificacionResponse;
 import com.susan.escuela.dto.Datos.DatosCalificacion;
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
 @Schema(description = "Detalle de un Alumno")

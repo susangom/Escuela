@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Component
-public class AlumnoMapper implements CommonMapper <AlumnoRequest, AlumnoResponse, Alumno>{
+public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse, Alumno> {
 
     @Override
     public Alumno requestAEntidad(AlumnoRequest request){
@@ -55,7 +55,7 @@ public class AlumnoMapper implements CommonMapper <AlumnoRequest, AlumnoResponse
 
         return entidad.getInscripciones().stream()
                         .map(inscripcion -> new DatosCalificacion(
-                        inscripcion.getGrupo().getCurso().getNombreCurso(),
+                        inscripcion.getGrupo().getCurso().getNombre(),
                         inscripcion.getGrupo().getPeriodo(),
                         inscripcion.getCalificacion() != null
                         ? inscripcion.getCalificacion().getCalificacion()

@@ -2,6 +2,7 @@ package com.susan.escuela.dto.Curso;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 @Schema(description = "Datos para crear un curso")
@@ -17,7 +18,7 @@ public record CursoRequest(
         String descripcion,
 
         @Schema(description = "Creditos del curso", example = "8")
-        @Size(max = 200, message = "La descripcion debe de tener maximo 100 caracteres")
+        @Positive(message = "Los creditos deben ser mayor a 0")
         @NotNull(message = "Los creditos del maestro es requerido")
         Integer creditos
 

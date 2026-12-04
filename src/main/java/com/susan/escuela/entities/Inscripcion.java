@@ -12,20 +12,20 @@ import java.time.LocalDate;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "INSCRIPCIONES", uniqueConstraints = @UniqueConstraint(
-        name = "INSCRIPCION_ALU_GRU_UK",
-        columnNames = {"ID_ALUMNO","ID_GRUPO"}
-))
+@Table(name = "INSCRIPCIONES",
+        uniqueConstraints = @UniqueConstraint(
+                name = "INSCRIPCION_ALU_GRU_UK",
+                columnNames = {"ID_ALUMNO", "ID_GRUPO"}))
 @Getter
 @Builder
-
 public class Inscripcion {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_INSCRIPCION")
     private Long id;
 
-    @OneToOne(mappedBy = "inscripcion")
+    @OneToOne(mappedBy = "inscripcion", fetch = FetchType.LAZY)
     private Calificacion calificacion;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -39,26 +39,30 @@ public class Inscripcion {
     @Column(name = "FECHA_INSCRIPCION", nullable = false)
     private LocalDate fechaInscripcion;
 
-    public static Inscripcion crearInscripcion(
-            Alumno alumno,Grupo grupo
-    ){
+    public static Inscripcion crear(Alumno alumno, Grupo grupo) {
+        validarDatos(alumno, grupo);
+
         return Inscripcion.builder()
                 .alumno(alumno)
                 .grupo(grupo)
-                .fechaInscripcion(LocalDate.now()).build();
+                .fechaInscripcion(LocalDate.now())
+                .build();
     }
 
-    public static void validarInscripcion(Long idInscripcion, Alumno alumno, Grupo grupo){
+    public static void validarDatos(Alumno alumno, Grupo grupo) {
+        StringCustomUtils.validarNoVacioGenerico(
+                alumno, "El alumno es requerido"
+        );
 
-        StringCustomUtils.validarNoVacioGenerico(idInscripcion, "El ID es requerido");
-        StringCustomUtils.validarNoVacioGenerico(alumno, "El Alumno es requerido");
-        StringCustomUtils.validarNoVacioGenerico(grupo, "El Curso es requerido");
+        StringCustomUtils.validarNoVacioGenerico(
+                grupo, "El grupo es requerido"
+        );
     }
 
-    public void actualizarInscripcion(Long idInscripcion, Alumno alumno, Grupo grupo){
-
-        validarInscripcion(idInscripcion, alumno, grupo);
+    public void actualizar(Alumno alumno, Grupo grupo) {
+        validarDatos(alumno, grupo);
         this.alumno = alumno;
         this.grupo = grupo;
     }
+
 }

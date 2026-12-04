@@ -1,20 +1,20 @@
 package com.susan.escuela.dto.Aula;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 @Schema(description = "Datos para crear un aula ")
 public record AulaRequest(
 
-        @Schema(description = "Nombre la aula", example = "23BA")
-        @Size(max = 3, message = "El Aula debe de tener 4 caracteres minimo")
-        @NotNull(message = "La aula es requerido")
+        @Schema(description = "Nombre la aula", example = "Aula 202")
+        @Size(max = 30, message = "El Aula debe de tener 4 caracteres minimo")
+        @NotBlank(message = "La nombre del aula es requerido")
         String nombre,
 
-        @Schema(description = "Descripcion del aula", example = "El aula es de Java")
-        @Size(max = 4, message = "La descripcion debe de tener entre 4 caracteres")
-        @NotNull(message = "El aula es requerido")
+        @Schema(description = "Capacidad máxima de alumnos", example = "30")
+        @NotNull(message = "La capacidad es requerida")
+        @Positive(message = "La capacidad debe ser positiva")
+        @Max(value = 9999, message = "La capacidad no puede ser mayor a 9999")
         Integer capacidad
 ) {
 }

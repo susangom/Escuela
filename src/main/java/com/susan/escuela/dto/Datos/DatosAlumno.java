@@ -5,13 +5,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema
 public record DatosAlumno(
         @Schema(description = "Nombre alumno", example = "Juan Pérez López")
-        String nombreCompletoAlumno,
+        String alumno,
 
         @Schema(description = "Matricula alumno", example = "A2025001")
         String matricula,
 
         @Schema(description = "Email alumno", example = "juan.perez@alumnos.com")
-        String emailAlumno,
+        String email,
 
         @Schema(description = "FechaDeIngreso", example = "10/01/202")
         String fechaIngreso

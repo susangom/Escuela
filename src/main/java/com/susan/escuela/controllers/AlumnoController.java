@@ -2,8 +2,7 @@ package com.susan.escuela.controllers;
 
 import com.susan.escuela.dto.Alumno.AlumnoRequest;
 import com.susan.escuela.dto.Alumno.AlumnoResponse;
-import com.susan.escuela.entities.Alumno;
-import com.susan.escuela.services.AlumnoService;
+import com.susan.escuela.services.Alumno.AlumnoService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

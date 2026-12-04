@@ -8,31 +8,33 @@ import org.springframework.stereotype.Component;
 
 
 @Component
-public class CursoMapper {
+public class CursoMapper implements CommonMapper <CursoRequest, CursoResponse, Curso>{
+
+    @Override
     public Curso requestAEntidad(CursoRequest request){
         return request == null
                 ? null
-                : Curso.crearCurso(
+                : Curso.crear(
                         request.nombre(),
                         request.descripcion(),
                         request.creditos());
 
     }
-    public CursoResponse entidadAResponse(Curso curso){
-        return curso == null
+    @Override
+        public CursoResponse entidadAResponse(Curso entidad){
+        return entidad == null
                 ? null
                 : new CursoResponse(
-                        curso.getId(),
-                        curso.getNombreCurso(),
-                        curso.getDescripcion(),
-                        curso.getCreditos());
+                        entidad.getId(),
+                        entidad.getNombre(),
+                        entidad.getDescripcion(),
+                        entidad.getCreditos());
     }
-
     public DatosCurso entidadADatosCurso(Curso entidad){
         return entidad == null
                 ? null
                 : new DatosCurso(
-                        entidad.getNombreCurso(),
+                entidad.getNombre(),
                 entidad.getDescripcion(),
                 entidad.getCreditos()
         );

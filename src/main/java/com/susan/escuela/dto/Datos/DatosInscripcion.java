@@ -9,16 +9,13 @@ import java.time.LocalDate;
 public record DatosInscripcion(
 
         @Schema(description = "Alumno", example = "Datos del alumno")
-        DatosAlumno datosAlumno,
+        DatosAlumno alumno,
 
         @Schema(description = "Grupo", example = "Datos del grupo")
-        DatosGrupo datosGrupo,
-
-        @Schema(description = "Calificacion", example = "null")
-        BigDecimal calificacion,
+        DatosGrupo grupo,
 
         @Schema(description = "Fecha de inscripcion", example = "11/02/2026")
-        LocalDate fechaInscripcion
+        String fechaInscripcion
 
 ) {
 }

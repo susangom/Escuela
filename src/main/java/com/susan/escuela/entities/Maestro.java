@@ -60,6 +60,7 @@ public class Maestro {
                 "El teléfono es requerido y debe tener exactamente 10 dígitos");
     }
 
+
     public void actualizar(String nombre, String apellidoPaterno,
                            String apellidoMaterno, String email, String telefono) {
 

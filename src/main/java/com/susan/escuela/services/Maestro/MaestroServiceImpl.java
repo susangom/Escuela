@@ -1,4 +1,4 @@
-package com.susan.escuela.services;
+package com.susan.escuela.services.Maestro;
 
 import com.susan.escuela.dto.Maestro.MaestroRequest;
 import com.susan.escuela.dto.Maestro.MaestroResponse;
@@ -40,6 +40,7 @@ public class MaestroServiceImpl implements MaestroService {
     @Override
     @Transactional(readOnly = true)
     public MaestroResponse obtenerPorId(Long id) {
+
         return maestroMapper.entidadAResponse(obtenerMaestro(id));
     }
 

@@ -4,16 +4,19 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 @Schema(description = "Datos para crear un grupo")
 public record GrupoRequest(
 
-        @Schema(description = "ID de curso", example = "1")
+        @Schema(description = "ID de curso", example = "2")
         @NotNull(message = "El ID del curso es requerido")
+        @Positive(message = "El ID del curso debe ser requerido")
         Long idCurso,
 
-        @Schema(description = "ID de maestro", example = "2")
+        @Schema(description = "ID de maestro", example = "7")
         @NotNull(message = "El ID del maestro es requerido")
+        @Positive(message = "El ID del maestro debe ser positivo")
         Long idMaestro,
 
         @Schema(description = "ID de aula", example = "3")
