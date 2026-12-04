@@ -4,7 +4,9 @@ import com.susan.escuela.exceptions.DatoInvalidoException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class GrupoTest {
+class
+
+GrupoTest {
     @Test void crear_datosValidos_retornaGrupo() {
         // Arrange
         Curso curso = Curso.builder().nombre("Matemáticas").build(); Maestro maestro = Maestro.builder().nombre("Ana").build(); Aula aula = Aula.builder().nombre("101").build();
